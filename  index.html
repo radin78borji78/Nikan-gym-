@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikan Buffet</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(180deg,#0a0a0f,#111);
+    color:white;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:20px 10px 10px;
+}
+
+.logo{
+    font-size:28px;
+    color:#d4af37;
+    text-shadow:0 0 12px #d4af37;
+    font-weight:bold;
+}
+
+.slogan{
+    font-size:12px;
+    opacity:0.8;
+    margin-top:5px;
+}
+
+.line{
+    width:60%;
+    height:2px;
+    margin:10px auto;
+    background:#d4af37;
+    box-shadow:0 0 10px #d4af37;
+}
+
+/* PRODUCTS */
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    padding-bottom:140px;
+}
+
+/* 🔥 کارت بزرگ‌تر (۴ برابر حس بصری) */
+.product{
+    width:320px;
+    margin:15px;
+    padding:20px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(212,175,55,0.35);
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(212,175,55,0.1);
+    transition:0.2s;
+}
+
+.product:hover{
+    transform:scale(1.03);
+}
+
+.price{
+    color:#d4af37;
+    margin:10px 0;
+    font-size:18px;
+}
+
+button{
+    background:#d4af37;
+    border:none;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* CART */
+.cart{
+    position:fixed;
+    right:0;
+    top:0;
+    width:260px;
+    height:100%;
+    background:rgba(0,0,0,0.88);
+    border-left:2px solid #d4af37;
+    padding:10px;
+    overflow:auto;
+}
+
+.total{
+    color:#ffd700;
+    font-size:18px;
+    margin-top:10px;
+}
+
+/* FIXED ORDER BUTTON */
+.order-btn{
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    background:#d4af37;
+    color:black;
+    border:none;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    position:sticky;
+    bottom:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🔥 NIKAN BUFFET 🔥</div>
+    <div class="slogan">انرژی، کیفیت، سرعت — مخصوص قهرمان‌ها</div>
+    <div class="line"></div>
+</header>
+
+<div class="container" id="products"></div>
+
+<div class="cart">
+<h3 style="color:#d4af37;">🛒 Cart</h3>
+
+<div id="cart"></div>
+
+<div class="total" id="total">Total: 0 AZN</div>
+
+<button class="order-btn" onclick="order()">ثبت سفارش</button>
+</div>
+
+<script>
+
+let products=[
+{name:"آب بزرگ",price:1.5},
+{name:"آب هندوانه",price:2},
+{name:"آب کوچیک",price:1},
+{name:"انرژی زا",price:2.5},
+{name:"بادام",price:3},
+{name:"برنج",price:2},
+{name:"تخم مرغ",price:2},
+{name:"تن ماهی",price:3},
+{name:"جوجه",price:5},
+{name:"خرما",price:2},
+{name:"خوراک لوبیا",price:3},
+{name:"سالاد",price:2.5},
+{name:"سیب زمینی",price:2},
+{name:"عدسی",price:2.5},
+{name:"فیله مرغ",price:5},
+{name:"قهوه دبل",price:3},
+{name:"قهوه سینگل",price:2},
+{name:"ماکارونی",price:3},
+{name:"موز",price:1.5},
+{name:"میکس آجیل",price:4},
+{name:"نودل",price:2},
+{name:"نوشابه قوطی",price:1.5},
+{name:"همبرگر",price:4},
+{name:"پروتئین بار",price:3},
+{name:"کره بادام زمینی",price:3},
+{name:"شیکر",price:5},
+{name:"مچ‌بند",price:2},
+{name:"وازلین",price:2},
+{name:"ژل واکس",price:3},
+{name:"کمربند",price:6}
+];
+
+let cart=[];
+
+function render(){
+let box=document.getElementById("products");
+box.innerHTML="";
+
+products.forEach((p,i)=>{
+box.innerHTML+=`
+<div class="product">
+<h2>${p.name}</h2>
+<div class="price">${p.price} AZN</div>
+<button onclick="add(${i})">Add</button>
+</div>
+`;
+});
+}
+
+function add(i){
+cart.push(products[i]);
+update();
+}
+
+function update(){
+let c=document.getElementById("cart");
+c.innerHTML="";
+let total=0;
+
+cart.forEach(item=>{
+c.innerHTML+=`<div>${item.name} - ${item.price}</div>`;
+total+=item.price;
+});
+
+document.getElementById("total").innerText="Total: "+total+" AZN";
+}
+
+function order(){
+if(cart.length===0){
+alert("سبد خالی است!");
+return;
+}
+alert("⚠️ اول پرداخت کنید");
+cart=[];
+update();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
